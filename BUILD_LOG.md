@@ -1,17 +1,27 @@
-# Build Log — Best One Line of Python
+# BUILD_LOG.md
 
-- Date: 2026-12-06
-- Bounty: Best One Line of Python (u-mfnakmal-best-one-line-of-python-04eb5875), $2, closes 7 Dec 2026 15:10 WIB
-- Entry line: `print('\n'.join(''.join('#' if x & y == 0 else ' ' for x in range(64)) for y in range(32)))`
+## 2026-12-07 — fresh rebuild (maze generator + solver one-liner)
 
-## Why this line
+- Wrote `main.py` fresh: it holds the one-liner, validates it in a
+  subprocess, and writes it to `/output/entry.txt` only if the gate
+  passes.
+- First draft used `while` loops after semicolons; Python rejects
+  compound statements after `;`, so the design was reworked into a
+  genuine single-expression program: recursive lambdas for the carve
+  and the solve, list comprehensions for the side effects.
+- Second draft used a walrus in a comprehension iterable; Python
+  forbids that, so the neighbour list moved into a small helper
+  lambda (`U`) and `random.sample` shuffles a fresh copy of it.
+- Third draft passed everything.
 
-The brief asks for one line that is surprising, clever, or genuinely useful — and that runs as written. This line draws a Sierpinski triangle, a fractal, from a single bitwise AND, with no imports, no recursion, and no math at all. A cell is printed exactly when `x & y == 0`: the bitwise AND of the two coordinates is zero precisely on the fractal's self-similar pattern, so one operator carves a whole triangle out of a solid block. Most people expect a fractal to need recursion; here the recursion is hiding inside binary arithmetic. It is 91 characters, runs instantly, and its output is immediately visible — 32 rows of a perfect Sierpinski triangle.
+## Self-check results (final run)
 
-Rejected alternatives: the classic quicksort one-liner, FizzBuzz, and a quine — all well-worn; a random-password generator — useful but not surprising.
-
-## Verification
-
-1. Ran the line standalone with `python3 -c`: printed a 64×32 Sierpinski triangle, exit code 0.
-2. Ran `python3 main.py`: prints the line, runs it, and writes the same single line to `/output/entry.txt`.
-3. Confirmed `/output/entry.txt` contains exactly the one line (91 characters).
+- `python3 main.py` printed `self-check passed`, exit code 0.
+- Maze: 19 rows x 29 cols, 14 x 9 cells, seed 20261207.
+- Solution path length: 121 `.` characters.
+- Independent verification: two runs byte-identical; all 126 cells
+  reachable; open-character count equals 2*cells - 1 (perfect maze);
+  the `.`/`S`/`E` marks form a single connected chain from the
+  entrance to the exit.
+- `/output/entry.txt` confirmed to hold exactly the one-liner plus a
+  trailing newline (927 bytes), mode 0644.
